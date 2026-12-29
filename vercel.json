@@ -1,1 +1,8 @@
 { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://dummyjson.com/:path*" },
+    { "source": "/cdn/:path*", "destination": "https://cdn.dummyjson.com/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
