@@ -1,0 +1,22 @@
+import { useState, useEffect } from 'react';
+
+export default function useFetch(url) {
+  const [state, setState] = useState({ data: null, loading: true, error: '' });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setState({ data: null, loading: true, error: '' });
+    fetch(url, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        return res.json();
+      })
+      .then((data) => setState({ data, loading: false, error: '' }))
+      .catch((err) => {
+        if (err.name !== 'AbortError') setState({ data: null, loading: false, error: err.message });
+      });
+    return () => controller.abort();
+  }, [url]);
+
+  return state;
+}
